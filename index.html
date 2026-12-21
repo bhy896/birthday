@@ -2,206 +2,184 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>王芮莹 生日快乐</title>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { width:100%; height:100%; overflow:hidden; }
-
-  body {
-    background: radial-gradient(ellipse at 50% 40%, #3a1f3d 0%, #241428 45%, #120a16 100%);
-    font-family: 'Noto Serif SC', serif;
-    display:flex; align-items:center; justify-content:center;
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden}
+  body{
+    background:
+      radial-gradient(circle at 50% 38%, #8b3fc4 0%, #5a1a86 32%, #2e0a4d 62%, #150322 100%);
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
     position:relative;
   }
-
-  /* 背景光晕 */
-  .glow {
-    position:absolute; border-radius:50%; filter:blur(80px); opacity:.5;
-    animation: breathe 8s ease-in-out infinite;
+  body::before{
+    content:"";position:fixed;inset:-25%;
+    background:radial-gradient(circle at 50% 45%, rgba(255,130,210,.25), transparent 62%);
+    animation:breathe 7s ease-in-out infinite;
   }
-  .glow.g1 { width:340px; height:340px; background:#ff8fb1; top:8%; left:-10%; }
-  .glow.g2 { width:300px; height:300px; background:#c9a0ff; bottom:6%; right:-8%; animation-delay:-3s; }
-  .glow.g3 { width:260px; height:260px; background:#ffc9a0; top:45%; left:55%; animation-delay:-5s; }
-  @keyframes breathe {
-    0%,100% { transform:scale(1); opacity:.35; }
-    50%     { transform:scale(1.25); opacity:.6; }
+  @keyframes breathe{
+    0%,100%{transform:scale(1);opacity:.65}
+    50%{transform:scale(1.22);opacity:1}
   }
-
-  /* 星点 */
-  .stars { position:absolute; inset:0; pointer-events:none; }
-  .star {
-    position:absolute; width:2px; height:2px; background:#fff; border-radius:50%;
-    animation: twinkle 3s ease-in-out infinite;
-  }
-  @keyframes twinkle {
-    0%,100% { opacity:.15; transform:scale(.8); }
-    50%     { opacity:1;   transform:scale(1.6); }
+  body::after{
+    content:"";position:fixed;left:0;right:0;top:0;height:38vh;
+    background:linear-gradient(180deg, rgba(255,160,230,.16), transparent);
+    pointer-events:none;
   }
 
-  /* 飘落的心 */
-  .heart {
-    position:absolute; top:-40px; color:#ffb3c9; opacity:0;
-    animation: fall linear infinite;
-    text-shadow:0 0 12px rgba(255,150,180,.8);
+  .star{
+    position:absolute;border-radius:50%;background:#fff;
+    box-shadow:0 0 6px 2px rgba(255,220,250,.9);
+    animation:twinkle ease-in-out infinite;pointer-events:none;
   }
-  @keyframes fall {
-    0%   { transform:translateY(0) rotate(0deg) scale(.8); opacity:0; }
-    10%  { opacity:.9; }
-    90%  { opacity:.6; }
-    100% { transform:translateY(110vh) rotate(360deg) scale(1.1); opacity:0; }
+  @keyframes twinkle{
+    0%,100%{opacity:.15;transform:scale(.7)}
+    50%{opacity:1;transform:scale(1.15)}
   }
 
-  /* 主卡片 */
-  .card {
-    position:relative; z-index:10;
-    width:min(88vw, 420px);
-    padding:52px 34px 46px;
-    text-align:center;
-    border-radius:28px;
-    background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
-    border:1px solid rgba(255,214,230,.28);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 0 60px rgba(255,150,190,.18), inset 0 0 40px rgba(255,200,220,.06);
-    animation: cardIn 1.8s cubic-bezier(.2,.8,.2,1) both;
+  .word{
+    position:absolute;white-space:nowrap;font-weight:700;letter-spacing:1px;
+    color:#ffe3f6;
+    text-shadow:0 0 6px #ff5ec4, 0 0 14px #c026d3, 0 0 28px #8b1fa8;
+    animation:floatUp linear forwards;
+    will-change:transform,opacity;pointer-events:none;
   }
-  @keyframes cardIn {
-    from { opacity:0; transform:translateY(28px) scale(.96); }
-    to   { opacity:1; transform:translateY(0) scale(1); }
+  @keyframes floatUp{
+    0%{transform:translateY(0) scale(.85);opacity:0}
+    10%{opacity:1}
+    85%{opacity:.92}
+    100%{transform:translateY(-125vh) scale(1.06);opacity:0}
   }
 
-  .ring {
-    position:absolute; inset:-1px; border-radius:28px; pointer-events:none;
-    border:1px solid transparent;
-    background: linear-gradient(120deg, rgba(255,180,210,.7), transparent 40%, transparent 60%, rgba(200,170,255,.7)) border-box;
-    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
+  .heart{
+    position:absolute;bottom:-40px;
+    animation:heartUp linear forwards;pointer-events:none;
+    filter:drop-shadow(0 0 8px rgba(255,90,180,.85));
+  }
+  @keyframes heartUp{
+    0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}
+    15%{opacity:.95}
+    100%{transform:translateY(-115vh) rotate(26deg) scale(1.1);opacity:0}
   }
 
-  .name {
-    font-family:'Ma Shan Zheng', cursive;
-    font-size:clamp(34px, 10vw, 46px);
-    color:#fff;
-    letter-spacing:4px;
-    text-shadow:0 0 18px rgba(255,160,195,.85), 0 0 40px rgba(255,120,170,.45);
-    animation: nameGlow 3.2s ease-in-out infinite;
+  .petal{
+    position:absolute;top:-30px;
+    animation:petalFall linear forwards;pointer-events:none;
+    filter:drop-shadow(0 0 6px rgba(255,150,220,.7));
   }
-  @keyframes nameGlow {
-    0%,100% { text-shadow:0 0 18px rgba(255,160,195,.85), 0 0 40px rgba(255,120,170,.45); }
-    50%     { text-shadow:0 0 26px rgba(255,190,215,1), 0 0 60px rgba(255,140,185,.7); }
+  @keyframes petalFall{
+    0%{transform:translateY(0) rotate(0) translateX(0);opacity:0}
+    10%{opacity:.9}
+    100%{transform:translateY(112vh) rotate(320deg) translateX(40px);opacity:0}
   }
 
-  .hb {
-    margin-top:10px;
-    font-family:'Ma Shan Zheng', cursive;
-    font-size:clamp(20px, 6vw, 26px);
-    color:#ffd9e6;
-    letter-spacing:6px;
+  .music-btn{
+    position:fixed;right:18px;bottom:24px;z-index:99;
+    width:50px;height:50px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;color:#fff;
+    background:rgba(255,120,200,.28);
+    border:1px solid rgba(255,180,230,.65);
+    box-shadow:0 0 16px rgba(255,110,200,.65);
+    backdrop-filter:blur(6px);
+    animation:pulse 2s ease-in-out infinite;
+    user-select:none;cursor:pointer;
   }
-
-  .divider {
-    width:56px; height:1px; margin:26px auto;
-    background:linear-gradient(90deg, transparent, rgba(255,190,215,.9), transparent);
-  }
-
-  .line {
-    font-size:clamp(15px, 4.2vw, 17px);
-    line-height:2.1;
-    color:#f6e6ee;
-    letter-spacing:2px;
-    opacity:0;
-    animation: fadeUp 1.2s ease forwards;
-  }
-  .line:nth-of-type(1) { animation-delay:1.4s; }
-  .line:nth-of-type(2) { animation-delay:2.2s; }
-  .line:nth-of-type(3) { animation-delay:3.0s; }
-
-  @keyframes fadeUp {
-    from { opacity:0; transform:translateY(14px); filter:blur(4px); }
-    to   { opacity:1; transform:translateY(0);    filter:blur(0); }
-  }
-
-  .sign {
-    margin-top:30px;
-    font-size:12px;
-    letter-spacing:5px;
-    color:rgba(255,205,225,.6);
-    opacity:0;
-    animation: fadeUp 1.2s ease 3.8s forwards;
-  }
-
-  /* 循环：整张卡片呼吸 + 文字重播 */
-  .card { animation: cardIn 1.8s cubic-bezier(.2,.8,.2,1) both, floatCard 6s ease-in-out 1.8s infinite; }
-  @keyframes floatCard {
-    0%,100% { transform:translateY(0); }
-    50%     { transform:translateY(-8px); }
-  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  .music-btn.playing{animation:none;opacity:.9}
 </style>
 </head>
 <body>
 
-  <div class="glow g1"></div>
-  <div class="glow g2"></div>
-  <div class="glow g3"></div>
-
-  <div class="stars" id="stars"></div>
-  <div id="hearts"></div>
-
-  <div class="card">
-    <div class="ring"></div>
-    <div class="name">王芮莹</div>
-    <div class="hb">生日快乐</div>
-    <div class="divider"></div>
-    <div class="line">我会一直陪着你</div>
-    <div class="line">我最可爱的小宝</div>
-    <div class="line">你是我最特别的人</div>
-    <div class="sign">FOREVER · WITH YOU</div>
-  </div>
+<div class="music-btn" id="musicBtn">🎵</div>
 
 <script>
-  // 星点
-  const starsBox = document.getElementById('stars');
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement('div');
-    s.className = 'star';
-    s.style.left = Math.random() * 100 + '%';
-    s.style.top  = Math.random() * 100 + '%';
-    s.style.animationDelay = (Math.random() * 3) + 's';
-    s.style.animationDuration = (2 + Math.random() * 3) + 's';
-    starsBox.appendChild(s);
-  }
+const words  = ["王芮莹 生日快乐","我会一直陪着你","我最可爱的小宝","你是我最特别的人"];
+const colors = ["#ffe3f6","#ffb8e8","#f7c8ff","#ffffff","#ff96d6"];
+const rand = (a,b)=>a+Math.random()*(b-a);
 
-  // 飘心
-  const heartsBox = document.getElementById('hearts');
-  const icons = ['❤', '♥', '❥', '✿'];
-  function spawnHeart() {
-    const h = document.createElement('div');
-    h.className = 'heart';
-    h.textContent = icons[Math.floor(Math.random() * icons.length)];
-    h.style.left = Math.random() * 100 + '%';
-    h.style.fontSize = (10 + Math.random() * 16) + 'px';
-    h.style.animationDuration = (7 + Math.random() * 6) + 's';
-    heartsBox.appendChild(h);
-    setTimeout(() => h.remove(), 14000);
-  }
-  setInterval(spawnHeart, 420);
+/* 星星 */
+for(let i=0;i<60;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  const size=rand(1.5,3.5);
+  s.style.width=size+"px";s.style.height=size+"px";
+  s.style.left=rand(0,100)+"vw";s.style.top=rand(0,100)+"vh";
+  s.style.animationDuration=rand(1.8,4.5)+"s";
+  s.style.animationDelay=(-rand(0,4))+"s";
+  document.body.appendChild(s);
+}
 
-  // 文字无限循环重播
-  const lines = document.querySelectorAll('.line');
-  const sign  = document.querySelector('.sign');
-  function replay() {
-    lines.forEach((el, i) => {
-      el.style.animation = 'none';
-      void el.offsetWidth;
-      el.style.animation = `fadeUp 1.2s ease ${1.4 + i * 0.8}s forwards`;
-    });
-    sign.style.animation = 'none';
-    void sign.offsetWidth;
-    sign.style.animation = 'fadeUp 1.2s ease 3.8s forwards';
+/* 漂浮文字 */
+function spawnWord(initial){
+  const el=document.createElement("div");
+  el.className="word";
+  el.textContent=words[Math.floor(Math.random()*words.length)];
+  el.style.fontSize=rand(14,40)+"px";
+  el.style.left=rand(0,88)+"vw";
+  el.style.color=colors[Math.floor(Math.random()*colors.length)];
+  const dur=rand(6,12);
+  el.style.animationDuration=dur+"s";
+  if(initial){
+    el.style.bottom=rand(-15,100)+"vh";
+    el.style.animationDelay="-"+rand(0,dur)+"s";
+  }else{
+    el.style.bottom="-60px";
   }
-  setInterval(replay, 9000);   // 每 9 秒重播一次，无限循环
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+1)*1000+(initial?dur*1000:0));
+}
+
+/* 爱心 */
+function spawnHeart(){
+  const el=document.createElement("div");
+  el.className="heart";
+  el.textContent="❤";
+  el.style.left=rand(3,94)+"vw";
+  el.style.fontSize=rand(12,26)+"px";
+  el.style.color=Math.random()>.5?"#ff5ec4":"#ff9ad5";
+  const dur=rand(6,12);
+  el.style.animationDuration=dur+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+1)*1000);
+}
+
+/* 花瓣 */
+function spawnPetal(){
+  const el=document.createElement("div");
+  el.className="petal";
+  el.textContent=Math.random()>.5?"🌸":"✨";
+  el.style.left=rand(0,96)+"vw";
+  el.style.fontSize=rand(10,20)+"px";
+  const dur=rand(8,15);
+  el.style.animationDuration=dur+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+1)*1000);
+}
+
+/* 开场直接铺满整屏 */
+for(let i=0;i<70;i++) setTimeout(()=>spawnWord(true), i*20);
+
+/* 之后密密麻麻一直循环 */
+setInterval(()=>spawnWord(false), 130);
+setInterval(spawnHeart, 500);
+setInterval(spawnPetal, 800);
+
+/* 音乐 */
+const bgm=document.getElementById("bgm");
+const musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click",()=>{
+  if(bgm.paused){
+    bgm.play();
+    musicBtn.textContent="⏸";
+    musicBtn.classList.add("playing");
+  }else{
+    bgm.pause();
+    musicBtn.textContent="🎵";
+    musicBtn.classList.remove("playing");
+  }
+});
 </script>
 </body>
 </html>
