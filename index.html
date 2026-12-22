@@ -30,33 +30,24 @@ html,body{height:100%;overflow:hidden;background:#07020f;
   text-shadow:0 0 14px rgba(255,90,180,.8),0 0 30px rgba(200,80,255,.5)}
 .main .s{font-size:14px;color:#d9b8ff;letter-spacing:3px;margin-top:24px}
 #field{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
-.txt{position:absolute;white-space:nowrap;font-weight:600;letter-spacing:2px;
-  color:#ffd9f2;
+.txt{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;letter-spacing:2px;
+  color:#ffd9f2;will-change:transform;
   text-shadow:0 0 10px rgba(255,90,180,.95),0 0 24px rgba(255,60,160,.7),
-    0 0 46px rgba(200,80,255,.55);
-  animation:rise linear infinite}
-@keyframes rise{
-  0%{opacity:0;transform:translateY(18px) scale(.94)}
-  18%{opacity:1}
-  78%{opacity:.85}
-  100%{opacity:0;transform:translateY(-64px) scale(1.04)}
-}
+    0 0 46px rgba(200,80,255,.55)}
 #playBtn{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);z-index:6;
-  padding:13px 32px;font-size:15px;letter-spacing:2px;color:#fff;
-  border:1px solid rgba(255,255,255,.45);border-radius:999px;
-  background:rgba(255,255,255,.12);backdrop-filter:blur(12px);
-  box-shadow:0 8px 30px rgba(255,105,180,.45);animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(255,105,180,.35)}
-  50%{box-shadow:0 8px 46px rgba(255,105,180,.8)}}
+  padding:14px 34px;font-size:16px;letter-spacing:2px;color:#fff;
+  border:1px solid rgba(255,255,255,.5);border-radius:999px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(12px);
+  box-shadow:0 8px 30px rgba(255,105,180,.5);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(255,105,180,.4)}
+  50%{box-shadow:0 8px 46px rgba(255,105,180,.85)}}
 @keyframes drift{0%{margin-top:0}100%{margin-top:-10px}}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div class="glow"></div>
-<div id="stage">
-  <div class="stack" id="stack"></div>
-</div>
+<div id="stage"><div class="stack" id="stack"></div></div>
 <div id="field"></div>
 <button id="playBtn">♪ 点我放歌</button>
 <script>
@@ -71,8 +62,7 @@ function block(isMain){
 }
 for(var i=0;i<8;i++){
   var g=document.createElement('div');
-  g.className='ghost';
-  g.innerHTML=block(false);
+  g.className='ghost';g.innerHTML=block(false);
   var ang=i*Math.PI/4, r=i*6;
   g.style.opacity=(0.5-0.055*i).toFixed(3);
   g.style.filter='blur('+(i*0.45).toFixed(1)+'px)';
@@ -85,60 +75,29 @@ var m=document.createElement('div');
 m.className='main';m.innerHTML=block(true);
 stack.appendChild(m);
 
-/* ---------- 均匀网格飘字（常驻 60 条） ---------- */
+/* ---------- 真飘动文字（60 条常驻，边飘边循环） ---------- */
 var TEXTS=['王芮莹 生日快乐','我最可爱的小宝','你是我最特别的人','我会一直陪着你','愿岁岁平安，年年有我'];
 var field=document.getElementById('field');
-var COLS=5, ROWS=12;
-var cells=[];
-for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++)cells.push([c,r]);
-cells.sort(function(){return Math.random()-.5});
-for(var i=0;i<cells.length;i++){
-  var c=cells[i], r=cells[i];
+var items=[],COLS=5,ROWS=12;
+function mk(col,row){
   var d=document.createElement('div');
   d.className='txt';
   d.textContent=TEXTS[Math.floor(Math.random()*TEXTS.length)];
-  d.style.left=(c*20 + Math.random()*12)+'%';
-  d.style.top=(r*8.33 + Math.random()*4.5)+'%';
   d.style.fontSize=(Math.random()<.22?24:16+Math.random()*7).toFixed(0)+'px';
   d.style.opacity=(0.45+Math.random()*0.55).toFixed(2);
-  d.style.animationDuration=(7+Math.random()*5).toFixed(1)+'s';
-  d.style.animationDelay=(-Math.random()*12).toFixed(1)+'s';
   field.appendChild(d);
+  return {el:d,col:col,
+    x:col*innerWidth/COLS+Math.random()*(innerWidth/COLS)*0.8,
+    y:row*innerHeight/ROWS+Math.random()*(innerHeight/ROWS)*0.6,
+    vy:0.15+Math.random()*0.4,
+    amp:8+Math.random()*20,
+    ph:Math.random()*6.28,
+    sp:0.006+Math.random()*0.014};
 }
-
-/* ---------- 星空 / 流星 / 爱心 ---------- */
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
-function fit(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
-fit();addEventListener('resize',fit);
-function rnd(a,b){return a+Math.random()*(b-a)}
-var stars=[],shoots=[],hearts=[];
-for(var i=0;i<150;i++)stars.push({x:rnd(0,innerWidth),y:rnd(0,innerHeight),r:rnd(.4,1.5),p:rnd(0,6.28),s:rnd(.008,.03)});
-for(var i=0;i<9;i++)hearts.push({x:rnd(0,innerWidth),y:rnd(0,innerHeight),s:rnd(7,15),v:rnd(.12,.45),p:rnd(0,6.28),o:rnd(.12,.45)});
-function heart(x,y,s,o){
-  ctx.save();ctx.globalAlpha=o;ctx.fillStyle='#ff7bc8';
-  ctx.shadowColor='#ff4fb0';ctx.shadowBlur=14;
-  ctx.beginPath();ctx.moveTo(x,y+s*.3);
-  ctx.bezierCurveTo(x,y,x-s,y,x-s,y+s*.35);
-  ctx.bezierCurveTo(x-s,y+s*.7,x,y+s,x,y+s*1.15);
-  ctx.bezierCurveTo(x,y+s,x+s,y+s*.7,x+s,y+s*.35);
-  ctx.bezierCurveTo(x+s,y,x,y,x,y+s*.3);
-  ctx.fill();ctx.restore();
-}
-function loop(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  for(var i=0;i<stars.length;i++){
-    var st=stars[i];st.p+=st.s;
-    var a=.3+.7*Math.abs(Math.sin(st.p));
-    ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';
-    ctx.arc(st.x,st.y,st.r,0,6.283);ctx.fill();
-  }
-  for(var i=0;i<hearts.length;i++){
-    var hp=hearts[i];hp.y-=hp.v;hp.p+=.018;
-    if(hp.y<-30){hp.y=innerHeight+30;hp.x=rnd(0,innerWidth);}
-    heart(hp.x+Math.sin(hp.p)*14,hp.y,hp.s,hp.o);
-  }
-  if(Math.random()<.014)shoots.push({x:rnd(0,innerWidth*.8),y:rnd(0,innerHeight*.35),len:rnd(90,170),v:rnd(6,10),life:1});
-  for(var i=shoots.length-1;i>=0;i--){
+for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++)items.push(mk(c,r));
+function tick(){
+  var W=innerWidth,H=innerHeight;
+  for(var i=0;i=0;i--){
     var sh=shoots[i];sh.x+=sh.v;sh.y+=sh.v*.55;sh.life-=.012;
     if(sh.life<=0){shoots.splice(i,1);continue;}
     var g=ctx.createLinearGradient(sh.x,sh.y,sh.x-sh.len,sh.y-sh.len*.55);
@@ -151,12 +110,45 @@ function loop(){
 }
 requestAnimationFrame(loop);
 
-/* ---------- 音乐 ---------- */
+/* ---------- 播放：Web Audio 解码 + 原生兜底 ---------- */
 var bgm=document.getElementById('bgm'),btn=document.getElementById('playBtn');
-function playIt(){bgm.play().then(function(){btn.style.display='none'}).catch(function(){});}
-playIt();btn.onclick=playIt;
-document.addEventListener('touchstart',playIt,{once:true});
-document.addEventListener('click',playIt,{once:true});
+var actx=null,buf=null,src=null,playing=false,loading=false;
+
+function setBtn(t){btn.textContent=t;}
+
+function loadBuf(){
+  if(buf||loading)return;
+  loading=true;setBtn('♪ 加载中…');
+  var AC=window.AudioContext||window.webkitAudioContext;
+  actx=new AC();
+  fetch('jinyuliangyuan.mp3').then(function(r){return r.arrayBuffer()})
+    .then(function(ab){return actx.decodeAudioData(ab)})
+    .then(function(b){buf=b;loading=false;setBtn('♪ 点我放歌');start()})
+    .catch(function(){loading=false;setBtn('♪ 点我放歌');fallback()});
+}
+function start(){
+  if(!actx)return;
+  if(actx.state==='suspended')actx.resume();
+  if(!buf){loadBuf();return;}
+  if(playing)return;
+  src=actx.createBufferSource();
+  src.buffer=buf;src.loop=true;
+  var gain=actx.createGain();gain.gain.value=1;
+  src.connect(gain);gain.connect(actx.destination);
+  src.start(0);
+  playing=true;btn.style.display='none';
+}
+function fallback(){
+  bgm.play().then(function(){btn.style.display='none'}).catch(function(){setBtn('♪ 点我再试一次')});
+}
+function go(){
+  if(playing)return;
+  try{start()}catch(e){fallback()}
+  setTimeout(function(){if(!playing&&btn.style.display!=='none')fallback()},1200);
+}
+btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go()},false);
+btn.addEventListener('touchstart',function(e){e.preventDefault();e.stopPropagation();go()},false);
+document.addEventListener('click',go,false);
 </script>
 </body>
 </html>
