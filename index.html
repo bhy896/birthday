@@ -1,153 +1,162 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>生日快乐</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#1a0b3d}
-body{
-  background:linear-gradient(160deg,#1a0b3d 0%,#3d1a6e 40%,#4a2a8a 70%,#7597de 100%);
-  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+html,body{height:100%;overflow:hidden;background:#07020f;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+#cv{position:fixed;inset:0;width:100%;height:100%}
+.glow{position:fixed;left:50%;top:44%;width:130vmin;height:130vmin;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(160,60,255,.28),rgba(255,60,160,.12) 42%,transparent 70%);
+  animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
+.stack{position:relative;text-align:center;padding:0 24px}
+.ghost,.main{position:absolute;left:0;right:0;top:0}
+.ghost .n{font-size:32px;letter-spacing:5px;font-weight:600;color:#ffb3e6;margin-bottom:18px}
+.ghost .l{font-size:19px;line-height:2.1;margin:5px 0;letter-spacing:1px;color:#ff9ad5}
+.main{position:relative}
+.main .n{font-size:32px;letter-spacing:5px;font-weight:600;margin-bottom:18px;
+  background:linear-gradient(90deg,#fff0ff,#ff9ad5,#c9a0ff,#fff0ff);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;filter:drop-shadow(0 0 20px rgba(255,120,200,.8))}
+@keyframes shine{to{background-position:300% 0}}
+.main .l{font-size:19px;line-height:2.1;margin:5px 0;letter-spacing:1px;color:#ffe0f5;
+  text-shadow:0 0 14px rgba(255,90,180,.8),0 0 30px rgba(200,80,255,.5)}
+.main .s{font-size:14px;color:#d9b8ff;letter-spacing:3px;margin-top:24px}
+#field{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.txt{position:absolute;white-space:nowrap;font-weight:600;letter-spacing:2px;
+  color:#ffd9f2;
+  text-shadow:0 0 10px rgba(255,90,180,.95),0 0 24px rgba(255,60,160,.7),
+    0 0 46px rgba(200,80,255,.55);
+  animation:rise linear infinite}
+@keyframes rise{
+  0%{opacity:0;transform:translateY(18px) scale(.94)}
+  18%{opacity:1}
+  78%{opacity:.85}
+  100%{opacity:0;transform:translateY(-64px) scale(1.04)}
 }
-#stage{position:fixed;inset:0;overflow:hidden}
-.word{
-  position:absolute;
-  color:#fff;
-  text-shadow:0 0 12px #ff9ae0,0 0 24px #ff5fa2;
-  white-space:nowrap;
-  animation:up linear forwards;
-  pointer-events:none;
-}
-@keyframes up{
-  0%{transform:translateY(0);opacity:0}
-  10%{opacity:1}
-  85%{opacity:1}
-  100%{transform:translateY(-120vh);opacity:0}
-}
-.heart{
-  position:absolute;
-  color:#ff6fb5;
-  text-shadow:0 0 10px #ff5fa2;
-  animation:fall linear forwards;
-  pointer-events:none;
-}
-@keyframes fall{
-  0%{transform:translateY(-10vh) rotate(0deg);opacity:0}
-  10%{opacity:1}
-  100%{transform:translateY(110vh) rotate(360deg);opacity:0}
-}
-.petal{
-  position:absolute;
-  width:10px;height:10px;
-  border-radius:50% 0 50% 50%;
-  background:rgba(255,170,220,.75);
-  box-shadow:0 0 8px rgba(255,150,210,.8);
-  animation:fall linear forwards;
-  pointer-events:none;
-}
-.star{
-  position:absolute;
-  width:2px;height:2px;
-  border-radius:50%;
-  background:#fff;
-  box-shadow:0 0 6px #fff;
-  animation:twinkle ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes twinkle{
-  0%,100%{opacity:.2;transform:scale(.6)}
-  50%{opacity:1;transform:scale(1.4)}
-}
-#glow{
-  position:fixed;inset:0;
-  background:radial-gradient(circle at 50% 55%,rgba(255,120,200,.22),transparent 60%);
-  animation:breath 4s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes breath{
-  0%,100%{opacity:.5}
-  50%{opacity:1}
-}
+#playBtn{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);z-index:6;
+  padding:13px 32px;font-size:15px;letter-spacing:2px;color:#fff;
+  border:1px solid rgba(255,255,255,.45);border-radius:999px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(12px);
+  box-shadow:0 8px 30px rgba(255,105,180,.45);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(255,105,180,.35)}
+  50%{box-shadow:0 8px 46px rgba(255,105,180,.8)}}
+@keyframes drift{0%{margin-top:0}100%{margin-top:-10px}}
 </style>
 </head>
 <body>
-<div id="stage"></div>
-<div id="glow"></div>
+<canvas id="cv"></canvas>
+<div class="glow"></div>
+<div id="stage">
+  <div class="stack" id="stack"></div>
+</div>
+<div id="field"></div>
+<button id="playBtn">♪ 点我放歌</button>
 <script>
-var words=[
-  '王芮莹 生日快乐',
-  '我会一直陪着你',
-  '我最可爱的小宝',
-  '你是我最特别的人'
-];
-var stage=document.getElementById('stage');
-var bgm=document.getElementById('bgm');
+/* ---------- 8 层重影 ---------- */
+var LINES=['我最可爱的小宝','你是我最特别的人','我会一直陪着你','愿岁岁平安，年年有我'];
+var stack=document.getElementById('stack');
+function block(isMain){
+  var h='<div class="n">王芮莹 生日快乐</div>';
+  for(var i=0;i<LINES.length;i++)h+='<div class="l">'+LINES[i]+'</div>';
+  if(isMain)h+='<div class="s">—— 生日快乐 ——</div>';
+  return h;
+}
+for(var i=0;i<8;i++){
+  var g=document.createElement('div');
+  g.className='ghost';
+  g.innerHTML=block(false);
+  var ang=i*Math.PI/4, r=i*6;
+  g.style.opacity=(0.5-0.055*i).toFixed(3);
+  g.style.filter='blur('+(i*0.45).toFixed(1)+'px)';
+  g.style.transform='translate('+(r*Math.cos(ang)).toFixed(1)+'px,'+(r*Math.sin(ang)).toFixed(1)+'px) scale('+(1+i*0.012).toFixed(3)+')';
+  g.style.animation='drift '+(5+i*0.4).toFixed(1)+'s ease-in-out infinite alternate';
+  g.style.animationDelay=(i*0.25)+'s';
+  stack.appendChild(g);
+}
+var m=document.createElement('div');
+m.className='main';m.innerHTML=block(true);
+stack.appendChild(m);
 
-function makeWord(){
+/* ---------- 均匀网格飘字（常驻 60 条） ---------- */
+var TEXTS=['王芮莹 生日快乐','我最可爱的小宝','你是我最特别的人','我会一直陪着你','愿岁岁平安，年年有我'];
+var field=document.getElementById('field');
+var COLS=5, ROWS=12;
+var cells=[];
+for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++)cells.push([c,r]);
+cells.sort(function(){return Math.random()-.5});
+for(var i=0;i<cells.length;i++){
+  var c=cells[i], r=cells[i];
   var d=document.createElement('div');
-  d.className='word';
-  d.textContent=words[Math.floor(Math.random()*words.length)];
-  d.style.left=(Math.random()*80-5)+'%';
-  d.style.bottom='-10vh';
-  d.style.fontSize=(16+Math.random()*18)+'px';
-  d.style.animationDuration=(7+Math.random()*7)+'s';
-  stage.appendChild(d);
-  setTimeout(function(){d.remove()},15000);
+  d.className='txt';
+  d.textContent=TEXTS[Math.floor(Math.random()*TEXTS.length)];
+  d.style.left=(c*20 + Math.random()*12)+'%';
+  d.style.top=(r*8.33 + Math.random()*4.5)+'%';
+  d.style.fontSize=(Math.random()<.22?24:16+Math.random()*7).toFixed(0)+'px';
+  d.style.opacity=(0.45+Math.random()*0.55).toFixed(2);
+  d.style.animationDuration=(7+Math.random()*5).toFixed(1)+'s';
+  d.style.animationDelay=(-Math.random()*12).toFixed(1)+'s';
+  field.appendChild(d);
 }
 
-function makeHeart(){
-  var d=document.createElement('div');
-  d.className='heart';
-  d.textContent='❤';
-  d.style.left=Math.random()*100+'%';
-  d.style.top='-10vh';
-  d.style.fontSize=(12+Math.random()*16)+'px';
-  d.style.animationDuration=(6+Math.random()*6)+'s';
-  stage.appendChild(d);
-  setTimeout(function(){d.remove()},13000);
+/* ---------- 星空 / 流星 / 爱心 ---------- */
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+function fit(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+fit();addEventListener('resize',fit);
+function rnd(a,b){return a+Math.random()*(b-a)}
+var stars=[],shoots=[],hearts=[];
+for(var i=0;i<150;i++)stars.push({x:rnd(0,innerWidth),y:rnd(0,innerHeight),r:rnd(.4,1.5),p:rnd(0,6.28),s:rnd(.008,.03)});
+for(var i=0;i<9;i++)hearts.push({x:rnd(0,innerWidth),y:rnd(0,innerHeight),s:rnd(7,15),v:rnd(.12,.45),p:rnd(0,6.28),o:rnd(.12,.45)});
+function heart(x,y,s,o){
+  ctx.save();ctx.globalAlpha=o;ctx.fillStyle='#ff7bc8';
+  ctx.shadowColor='#ff4fb0';ctx.shadowBlur=14;
+  ctx.beginPath();ctx.moveTo(x,y+s*.3);
+  ctx.bezierCurveTo(x,y,x-s,y,x-s,y+s*.35);
+  ctx.bezierCurveTo(x-s,y+s*.7,x,y+s,x,y+s*1.15);
+  ctx.bezierCurveTo(x,y+s,x+s,y+s*.7,x+s,y+s*.35);
+  ctx.bezierCurveTo(x+s,y,x,y,x,y+s*.3);
+  ctx.fill();ctx.restore();
 }
-
-function makePetal(){
-  var d=document.createElement('div');
-  d.className='petal';
-  d.style.left=Math.random()*100+'%';
-  d.style.top='-10vh';
-  d.style.animationDuration=(7+Math.random()*7)+'s';
-  stage.appendChild(d);
-  setTimeout(function(){d.remove()},15000);
-}
-
-function makeStar(){
-  var d=document.createElement('div');
-  d.className='star';
-  d.style.left=Math.random()*100+'%';
-  d.style.top=Math.random()*100+'%';
-  d.style.animationDuration=(1.5+Math.random()*2.5)+'s';
-  d.style.animationDelay=(Math.random()*2)+'s';
-  stage.appendChild(d);
-}
-
-for(var i=0;i<70;i++){
-  setTimeout(makeWord,i*40);
-}
-for(var i=0;i<60;i++){makeStar();}
-for(var i=0;i<25;i++){
-  setTimeout(makeHeart,i*200);
-  setTimeout(makePetal,i*260);
-}
-
-setInterval(makeWord,130);
-setInterval(makeHeart,900);
-setInterval(makePetal,1100);
-setInterval(makeStar,600);
-
-document.addEventListener('click',function(){
-  if(bgm.paused){
-    bgm.play().catch(function(){});
+function loop(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(var i=0;i<stars.length;i++){
+    var st=stars[i];st.p+=st.s;
+    var a=.3+.7*Math.abs(Math.sin(st.p));
+    ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';
+    ctx.arc(st.x,st.y,st.r,0,6.283);ctx.fill();
   }
-});
+  for(var i=0;i<hearts.length;i++){
+    var hp=hearts[i];hp.y-=hp.v;hp.p+=.018;
+    if(hp.y<-30){hp.y=innerHeight+30;hp.x=rnd(0,innerWidth);}
+    heart(hp.x+Math.sin(hp.p)*14,hp.y,hp.s,hp.o);
+  }
+  if(Math.random()<.014)shoots.push({x:rnd(0,innerWidth*.8),y:rnd(0,innerHeight*.35),len:rnd(90,170),v:rnd(6,10),life:1});
+  for(var i=shoots.length-1;i>=0;i--){
+    var sh=shoots[i];sh.x+=sh.v;sh.y+=sh.v*.55;sh.life-=.012;
+    if(sh.life<=0){shoots.splice(i,1);continue;}
+    var g=ctx.createLinearGradient(sh.x,sh.y,sh.x-sh.len,sh.y-sh.len*.55);
+    g.addColorStop(0,'rgba(255,255,255,'+sh.life.toFixed(3)+')');
+    g.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();
+    ctx.moveTo(sh.x,sh.y);ctx.lineTo(sh.x-sh.len,sh.y-sh.len*.55);ctx.stroke();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- 音乐 ---------- */
+var bgm=document.getElementById('bgm'),btn=document.getElementById('playBtn');
+function playIt(){bgm.play().then(function(){btn.style.display='none'}).catch(function(){});}
+playIt();btn.onclick=playIt;
+document.addEventListener('touchstart',playIt,{once:true});
+document.addEventListener('click',playIt,{once:true});
 </script>
 </body>
 </html>
