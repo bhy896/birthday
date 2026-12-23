@@ -24,33 +24,22 @@
     80%{opacity:.9}
     100%{opacity:0;transform:translateY(-90px) scale(1.05)}
   }
-  #panel{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px 18px 22px;
-    display:flex;flex-direction:column;align-items:center;gap:10px}
-  #btn{padding:14px 34px;border:none;border-radius:50px;cursor:pointer;
-    font-size:16px;font-weight:600;color:#fff;letter-spacing:2px;
-    background:linear-gradient(135deg,#ff5fa2,#b45cff);
-    box-shadow:0 8px 28px rgba(255,95,162,.55),0 0 0 1px rgba(255,255,255,.15) inset;
-    animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-  #btn:active{transform:scale(.96)}
-  #tip{font-size:12px;color:#ffb8d8;opacity:.85;text-align:center;line-height:1.5;min-height:18px}
-  audio{width:100%;max-width:340px;height:34px;opacity:.9}
+  #hint{position:fixed;left:0;right:0;bottom:16%;z-index:9;text-align:center;
+    font-size:13px;color:#ffb8d8;letter-spacing:1px;opacity:.8;
+    animation:fadeHint 2.4s ease-in-out infinite;pointer-events:none}
+  @keyframes fadeHint{0%,100%{opacity:.35}50%{opacity:.9}}
+  #hint.gone{display:none}
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
 <div class="glow"></div>
 <div id="wrap"></div>
+<div id="hint">轻触屏幕，音乐响起 🎵</div>
+<audio id="bgm" loop preload="auto">
+  <source src="bgm2.mp3" type="audio/mpeg">
+  <source src="bgm2.MP3" type="audio/mpeg">
 
-<div id="panel">
-  <button id="btn">点我放歌 🎵</button>
-  <div id="tip">点一下按钮，音乐就会响</div>
-  <audio id="bgm" controls loop preload="auto">
-    <source src="bgm2.mp3" type="audio/mpeg">
-    <source src="bgm2.MP3" type="audio/mpeg">
-    你的浏览器不支持音频播放
-
-</div>
 
 <script>
 (function(){
@@ -73,7 +62,6 @@
   for(var i=0;i<70;i++) setTimeout(spawn, i*40);
   setInterval(spawn, 130);
 
-  // 星空
   var cv = document.getElementById('stars');
   var ctx = cv.getContext('2d');
   var W,H,stars=[];
@@ -128,58 +116,33 @@
   }
   draw();
 
-  // 音乐：多层兜底
   var bgm = document.getElementById('bgm');
-  var btn = document.getElementById('btn');
-  var tip = document.getElementById('tip');
-  var playing = false;
-
-  bgm.addEventListener('error', function(){
-    tip.textContent = '⚠️ 音频加载失败，请确认仓库里有 bgm2.mp3';
-  });
-  bgm.addEventListener('loadedmetadata', function(){
-    if(!playing) tip.textContent = '音频已就绪（时长 ' + Math.round(bgm.duration) + ' 秒），点按钮播放';
-  });
-  bgm.addEventListener('playing', function(){
-    playing = true;
-    btn.textContent = '暂停 ⏸';
-    tip.textContent = '正在播放 🎵';
-  });
-  bgm.addEventListener('pause', function(){
-    playing = false;
-    btn.textContent = '点我放歌 🎵';
-  });
+  var hint = document.getElementById('hint');
+  var started = false;
 
   function start(){
+    if(started) return;
+    started = true;
     bgm.volume = 1;
     bgm.muted = false;
-    try{
-      var p = bgm.play();
-      if(p && p.then){
-        p.then(function(){
-          playing = true;
-          btn.textContent = '暂停 ⏸';
-          tip.textContent = '正在播放 🎵';
-        }).catch(function(err){
-          tip.textContent = '播放被拦截：' + (err && err.name ? err.name : '未知') + '，请再点一次或点下方播放条';
-        });
-      }
-    }catch(e){
-      tip.textContent = '播放出错，请点下方播放条';
+    var p = bgm.play();
+    if(p && p.then){
+      p.then(function(){
+        hint.classList.add('gone');
+      }).catch(function(){
+        started = false;
+      });
+    } else {
+      hint.classList.add('gone');
     }
   }
 
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    if(playing){ bgm.pause(); } else { start(); }
+  // 首次任何交互都触发播放
+  ['touchstart','touchend','click','pointerdown','keydown','scroll'].forEach(function(ev){
+    document.addEventListener(ev, start, {passive:true});
   });
 
-  // 点屏幕任意处也触发（首次手势解锁）
-  document.addEventListener('click', function(){
-    if(!playing) start();
-  });
-
-  // 兜底：进入页面先静音自动播一次，解锁音频通道
+  // 静音预热，解锁音频通道
   bgm.muted = true;
   var warm = bgm.play();
   if(warm && warm.then){
@@ -187,7 +150,6 @@
       bgm.pause();
       bgm.currentTime = 0;
       bgm.muted = false;
-      tip.textContent = '点一下按钮，音乐就会响';
     }).catch(function(){
       bgm.muted = false;
     });
